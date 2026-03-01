@@ -1,0 +1,25 @@
+# main.py
+
+from typing import Any
+from fastapi import FastAPI, Request
+
+app: FastAPI = FastAPI()
+
+@app.get("/alive")
+async def health() -> dict[str, str]:
+    return {"message": "Server alive"}
+
+@app.post("/echo")
+async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
+    client_ip: str = request.client.host if request.client else "Unknown ip"
+    client_port: int = request.client.port if request.client else 0
+    user_agent: str | None = request.headers.get("user-agent")
+
+    return {
+        "client_info" : {
+            "ip": client_ip,
+            "port": client_port,
+            "user_agent": user_agent
+        },
+        "received_body": payload
+    }

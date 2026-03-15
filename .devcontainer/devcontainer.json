@@ -1,0 +1,26 @@
+{
+    "name": "secure2fa dev",
+    "dockerComposeFile": "docker-compose.yaml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/secure2fa-api",
+    "forwardPorts": [
+        8000,
+        5432
+    ],
+    "remoteUser": "vscode",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.mypy-type-checker",
+                "charliermarsh.ruff",
+                "mtxr.sqltools",
+                "mtxr.sqltools-driver-pg",
+                "ms-azuretools.vscode-docker"
+            ]
+        }
+    }
+}

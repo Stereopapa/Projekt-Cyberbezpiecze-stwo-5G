@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    volumes:
+      - ..:/workspaces/secure2fa-api:cached
+
+    command: sleep infinity
+    env_file:
+      - path: ../.env.example
+        required: true
+      - path: ../.env
+        required: false
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    env_file:
+      - path: ../.env.example
+        required: true
+      - path: ../.env
+        required: false
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres-data:

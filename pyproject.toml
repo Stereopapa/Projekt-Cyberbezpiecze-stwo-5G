@@ -1,0 +1,23 @@
+[project]
+name = "secure2fa-api"
+version = "0.1.0"
+description = "Secure2FA API for Orange"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "pydantic"
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest"
+]
+
+[tool.uv]
+package = false

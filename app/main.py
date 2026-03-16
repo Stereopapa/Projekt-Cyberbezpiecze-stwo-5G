@@ -5,9 +5,11 @@ from fastapi import FastAPI, Request
 
 app: FastAPI = FastAPI()
 
+
 @app.get("/alive")
 async def health() -> dict[str, str]:
     return {"message": "Server alive"}
+
 
 @app.post("/echo")
 async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
@@ -16,10 +18,10 @@ async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
     user_agent: str | None = request.headers.get("user-agent")
 
     return {
-        "client_info" : {
+        "client_info": {
             "ip": client_ip,
             "port": client_port,
-            "user_agent": user_agent
+            "user_agent": user_agent,
         },
-        "received_body": payload
+        "received_body": payload,
     }

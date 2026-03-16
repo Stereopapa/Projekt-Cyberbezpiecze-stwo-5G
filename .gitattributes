@@ -1,0 +1,8 @@
+# ensure LF line endings on text files
+* text=auto eol=lf
+
+# declare some binary files for safety
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

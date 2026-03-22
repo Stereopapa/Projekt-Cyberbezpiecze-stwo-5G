@@ -1,11 +1,11 @@
 import time
 
-from app.models.auth_models import (
+from app.models.orange.auth_models import (
     OrangeAuthUserRequest,
-    OrangeAuthUserResponse,
+    OrangeTokenResponse,
 )
 from app.models.secrets import settings
-from app.networking.http_client import http_client, HttpMethod
+from app.networking.http_client import http_client
 from typing import Final, Optional
 from dataclasses import dataclass
 
@@ -16,8 +16,15 @@ class OrangeToken:
     token_type: str
     expires_at: float
 
+    @property
+    def auth_header_form(self) -> str:
+        return f"{self.token_type} {self.access_token}"
 
-def _token_from_response(response: OrangeAuthUserResponse) -> OrangeToken:
+    def __str__(self) -> str:
+        return self.auth_header_form
+
+
+def _token_from_response(response: OrangeTokenResponse) -> OrangeToken:
     token_type = response.token_type
     access_token = response.access_token
     expiration_ts = time.time() + response.expires_in
@@ -28,34 +35,30 @@ class OrangeAuthAdapter:
     def __init__(self) -> None:
         # This is temporary implementation just for test use
         # Ultimately tokens will be store in database
-        self.temp_user_access_token: Optional[OrangeToken] = None
-        self.temp_admin_access_token: Optional[OrangeToken] = None
+        self._temp_user_access_token: Optional[OrangeToken] = None
+        self._temp_admin_access_token: Optional[OrangeToken] = None
 
     async def get_user_token(self) -> str:
-        if self.temp_user_access_token:
-            token_type = self.temp_user_access_token.token_type
-            access_token = self.temp_user_access_token.access_token
-            return f"{token_type} {access_token}"
+        if self._temp_user_access_token:
+            return self._temp_user_access_token.auth_header_form
 
         orange_response = await self._request_orange_user_token()
         token = _token_from_response(orange_response)
-        self.temp_user_access_token = token
+        self._temp_user_access_token = token
 
-        return f"{token.token_type} {token.access_token}"
+        return token.auth_header_form
 
     async def get_admin_token(self) -> str:
-        if self.temp_admin_access_token:
-            token_type = self.temp_admin_access_token.token_type
-            access_token = self.temp_admin_access_token.access_token
-            return f"{token_type} {access_token}"
+        if self._temp_admin_access_token:
+            return self._temp_admin_access_token.auth_header_form
 
-        orange_response = await self._request_orange_user_token()
+        orange_response = await self._request_orange_admin_token()
         token = _token_from_response(orange_response)
-        self.temp_admin_access_token = token
+        self._temp_admin_access_token = token
 
-        return f"{token.token_type} {token.access_token}"
+        return token.auth_header_form
 
-    async def _request_orange_user_token(self) -> OrangeAuthUserResponse:
+    async def _request_orange_user_token(self) -> OrangeTokenResponse:
         url: Final = (
             "https://api.orange.com/openidconnect/playground/v1.0/token"
         )
@@ -69,13 +72,13 @@ class OrangeAuthAdapter:
         request_payload = OrangeAuthUserRequest().model_dump()
         response = await http_client.send_http_request(
             url,
-            method=HttpMethod.POST,
+            method="POST",
             headers=headers,
             payload=request_payload,
         )
-        return OrangeAuthUserResponse.model_validate(response.data)
+        return OrangeTokenResponse.model_validate(response.body)
 
-    async def _request_orange_admin_token(self) -> OrangeAuthUserResponse:
+    async def _request_orange_admin_token(self) -> OrangeTokenResponse:
         url: Final = "https://api.orange.com/oauth/v3/token"
         headers: dict[str, str] = {
             "Authorization": settings.authorization_header,
@@ -85,17 +88,12 @@ class OrangeAuthAdapter:
         request_payload = OrangeAuthUserRequest().model_dump()
         response = await http_client.send_http_request(
             url,
-            method=HttpMethod.POST,
+            method="POST",
             headers=headers,
             payload=request_payload,
         )
 
-        if not response.is_success:
-            print(
-                f"HTTP ERROR: {response.status_code.name}, data: {response.data}"
-            )
-
-        return OrangeAuthUserResponse.model_validate(response.data)
+        return OrangeTokenResponse.model_validate(response.body)
 
 
 orange_auth_adapter = OrangeAuthAdapter()

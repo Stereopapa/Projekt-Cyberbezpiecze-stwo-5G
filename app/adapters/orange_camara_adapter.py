@@ -1,7 +1,24 @@
 from app.adapters.orange_auth_adapter import orange_auth_adapter
-from app.models.camara_models import SimSwapCheckRequest, SimSwapCheckResponse
-from app.networking.http_client import http_client, HttpMethod
+from app.models.orange.camara_models import (
+    CreateCheckSimSwap,
+    CheckSimSwapInfo,
+    PhoneNumber,
+    CreateSimSwapDate,
+    SimSwapInfo,
+)
+from app.networking.http_client import http_client
 from typing import Final
+
+# For now this camara adapter serves as a single class
+# but perhaps we want to split it into sub modules for each
+# individual api? e.g. separate class for Sim Swap, KYC Match etc.
+
+
+async def _create_auth_json_header() -> dict[str, str]:
+    return {
+        "Authorization": await orange_auth_adapter.get_user_token(),
+        "Content-Type": "application/json",
+    }
 
 
 class OrangeCamaraAdapter:
@@ -14,22 +31,36 @@ class OrangeCamaraAdapter:
         url: Final = (
             "https://api.orange.com/camara/playground/api/sim-swap/v1/check"
         )
-        sim_swap_req = SimSwapCheckRequest(
-            phoneNumber=phone_number, maxAge=max_age
+        sim_swap_req = CreateCheckSimSwap(
+            phoneNumber=PhoneNumber(phone_number), maxAge=max_age
         )
 
-        headers: dict[str, str] = {
-            "Authorization": await orange_auth_adapter.get_admin_token(),
-            "Content-Type": "application/json",
-        }
+        headers = await _create_auth_json_header()
+        print(headers)
 
         payload = sim_swap_req.model_dump()
         response = await http_client.send_http_request(
-            url, method=HttpMethod.POST, headers=headers, payload=payload
+            url, method="POST", headers=headers, payload=payload
         )
 
-        check_response = SimSwapCheckResponse.model_validate(response.data)
+        check_response = CheckSimSwapInfo.model_validate(response.body)
         return check_response.swapped
+
+    async def retrieve_sim_swap_date(self, phone_number: str) -> str:
+        url: Final = "https://api.orange.com/camara/playground/api/sim-swap/v1/retrieve-date"
+        sim_swap_date_req = CreateSimSwapDate(
+            phoneNumber=PhoneNumber(phone_number)
+        )
+
+        headers = await _create_auth_json_header()
+        payload = sim_swap_date_req.model_dump()
+        response = await http_client.send_http_request(
+            url, method="POST", headers=headers, payload=payload
+        )
+
+        response_info = SimSwapInfo.model_validate(response.body)
+        sim_swap_date = response_info.latestSimChange
+        return sim_swap_date if sim_swap_date is not None else "None"
 
 
 orange_camara_adapter: OrangeCamaraAdapter = OrangeCamaraAdapter()

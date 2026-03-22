@@ -5,7 +5,7 @@ class OrangeAuthUserRequest(BaseModel):
     grant_type: str = "client_credentials"
 
 
-class OrangeAuthUserResponse(BaseModel):
+class OrangeTokenResponse(BaseModel):
     access_token: str
     token_type: str
     expires_in: int

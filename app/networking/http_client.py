@@ -1,15 +1,26 @@
 import httpx
 
-from typing import Any, Optional
+from typing import Any, Optional, Literal
 from enum import Enum
 from dataclasses import dataclass
 
 
-class HttpMethod(Enum):
-    GET = "GET"
-    POST = "POST"
-    PUT = "PUT"
-    DELETE = "DELETE"
+HttpMethodType = Literal["GET", "POST", "PUT", "DELETE"]
+
+
+class HttpClientException(Exception):
+    def __init__(
+        self,
+        status_code: int,
+        url: str,
+        res_data: Optional[dict[str, Any]] = None,
+    ):
+        self.status_code = status_code
+        self.url = url
+        self.response_data = res_data
+
+        message = f"Error from HTTP Client ({status_code} on url '{url}'. Details: {res_data})"
+        super().__init__(message)
 
 
 class HttpStatusCode(Enum):
@@ -26,7 +37,7 @@ class HttpStatusCode(Enum):
 class HttpResponse:
     status_code: HttpStatusCode
     is_success: bool
-    data: dict[str, Any] | None
+    body: dict[str, Any] | None
 
 
 def _to_status_code_enum(status_code: int) -> HttpStatusCode:
@@ -47,7 +58,7 @@ class HttpClient:
     async def send_http_request(
         self,
         url: str,
-        method: HttpMethod,
+        method: HttpMethodType,
         headers: Optional[dict[str, str]] = None,
         payload: Optional[dict[str, Any]] = None,
     ) -> HttpResponse:
@@ -60,11 +71,11 @@ class HttpClient:
 
         if is_form_data:
             response = await self._client.request(
-                method=method.value, url=url, headers=headers, data=payload
+                method=method, url=url, headers=headers, data=payload
             )
         else:
             response = await self._client.request(
-                method=method.value, url=url, headers=headers, json=payload
+                method=method, url=url, headers=headers, json=payload
             )
 
         try:
@@ -72,10 +83,15 @@ class HttpClient:
         except ValueError:
             parsed_data = None
 
+        if not response.is_success:
+            raise HttpClientException(
+                status_code=response.status_code, url=url, res_data=parsed_data
+            )
+
         return HttpResponse(
             status_code=_to_status_code_enum(response.status_code),
             is_success=response.is_success,
-            data=parsed_data,
+            body=parsed_data,
         )
 
 

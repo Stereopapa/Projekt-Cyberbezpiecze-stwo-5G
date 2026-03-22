@@ -5,8 +5,7 @@ from typing import Any
 import uvicorn
 from fastapi import FastAPI, Request
 from app.bootstrap.lifespan import lifespan
-from api.routes import auth
-
+from app.api.routes import auth
 
 app: FastAPI = FastAPI(lifespan=lifespan)
 app.include_router(auth.router)

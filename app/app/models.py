@@ -1,3 +1,4 @@
+from datetime import datetime
 from dataclasses import dataclass
 
 
@@ -13,5 +14,10 @@ class Decision:
 
 
 @dataclass
+class SimSwapResult:
+    last_swape_date: datetime
+
+
+@dataclass
 class FeatureSet:
-    pass
+    last_swape_date: datetime

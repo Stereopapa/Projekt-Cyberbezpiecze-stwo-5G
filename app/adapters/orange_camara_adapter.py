@@ -36,7 +36,6 @@ class OrangeCamaraAdapter:
         )
 
         headers = await _create_auth_json_header()
-        print(headers)
 
         payload = sim_swap_req.model_dump()
         response = await http_client.send_http_request(

@@ -1,6 +1,8 @@
 # main.py
 
 from typing import Any
+
+import uvicorn
 from fastapi import FastAPI, Request
 
 app: FastAPI = FastAPI()
@@ -25,3 +27,7 @@ async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
         },
         "received_body": payload,
     }
+
+
+if __name__ == "__main__":
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)

@@ -1,0 +1,15 @@
+from src.app.shared.contracts import AuthContext, FeatureSet
+from src.app.ports.orange_port import OrangeCamaraPort
+from datetime import datetime
+
+
+class FeatureEngine:
+    def __init__(self, orange: OrangeCamaraPort):
+        self.orange = orange
+
+    async def get_features(self, ctx: AuthContext) -> FeatureSet:
+        sim_swap_str: str = await self.orange.retrieve_sim_swap_date(
+            ctx.phone_number
+        )
+        sim_swap_date: datetime = datetime.fromisoformat(sim_swap_str)
+        return FeatureSet(sim_swap_date)

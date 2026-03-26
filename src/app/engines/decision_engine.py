@@ -1,4 +1,4 @@
-from app.app.models import FeatureSet, Decision
+from src.app.shared.contracts import FeatureSet, Decision
 
 
 class DecisionEngine:

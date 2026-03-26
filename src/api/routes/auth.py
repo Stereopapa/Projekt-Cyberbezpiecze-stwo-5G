@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
-from app.api.schemas.auth import AuthRequest, AuthResponse
-from app.api.dependencies import get_orchestrator
-from app.app.auth_orchestrator import AuthOrchestrator
+from src.api.schemas.auth import AuthRequest, AuthResponse
+from src.api.dependencies import get_orchestrator
+from src.app.auth_orchestrator import AuthOrchestrator
 
 router = APIRouter()
 

@@ -1,7 +1,7 @@
-from app.app.ports.decision_port import DecisionPort
-from app.app.models import FeatureSet, AuthContext
-from app.app.ports.feature_port import FeaturePort
-from app.api.schemas.auth import AuthRequest, AuthResponse
+from src.app.ports.decision_port import DecisionPort
+from src.app.shared.contracts import FeatureSet, AuthContext
+from src.app.ports.feature_port import FeaturePort
+from src.api.schemas.auth import AuthRequest, AuthResponse
 
 
 class AuthOrchestrator:

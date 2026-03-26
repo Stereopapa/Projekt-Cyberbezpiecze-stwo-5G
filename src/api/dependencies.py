@@ -1,5 +1,5 @@
 from fastapi import Request
-from app.app.auth_orchestrator import AuthOrchestrator
+from src.app.auth_orchestrator import AuthOrchestrator
 
 
 def get_orchestrator(request: Request) -> AuthOrchestrator:

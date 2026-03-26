@@ -1,6 +1,6 @@
-from app.app.ports.feature_port import FeaturePort
-from app.app.models import FeatureSet, AuthContext
-from app.app.engines.feature_engine import FeatureEngine
+from src.app.ports.feature_port import FeaturePort
+from src.app.shared.contracts import FeatureSet, AuthContext
+from src.app.engines.feature_engine import FeatureEngine
 
 
 class LocalFeatureAdapter(FeaturePort):

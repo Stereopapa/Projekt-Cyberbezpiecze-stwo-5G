@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from app.app.models import FeatureSet, Decision
+from src.app.shared.contracts import FeatureSet, Decision
 
 
 @dataclass

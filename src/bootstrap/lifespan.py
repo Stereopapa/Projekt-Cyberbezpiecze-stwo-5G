@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
 from fastapi import FastAPI
-from app.bootstrap.factories import make_orchestrator
+from src.bootstrap.factories import make_orchestrator
 
 
 @asynccontextmanager

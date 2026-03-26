@@ -1,6 +1,6 @@
-from app.app.ports.decision_port import DecisionPort
-from app.app.models import FeatureSet, Decision
-from app.app.engines.decision_engine import DecisionEngine
+from src.app.ports.decision_port import DecisionPort
+from src.app.shared.contracts import FeatureSet, Decision
+from src.app.engines.decision_engine import DecisionEngine
 
 
 class LocalDecisionAdapter(DecisionPort):

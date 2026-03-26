@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from app.app.models import FeatureSet, AuthContext
+from src.app.shared.contracts import FeatureSet, AuthContext
 
 
 class FeaturePort(ABC):

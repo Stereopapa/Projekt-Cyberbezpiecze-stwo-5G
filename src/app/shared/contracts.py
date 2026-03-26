@@ -14,10 +14,5 @@ class Decision:
 
 
 @dataclass
-class SimSwapResult:
-    last_swape_date: datetime
-
-
-@dataclass
 class FeatureSet:
     last_swape_date: datetime

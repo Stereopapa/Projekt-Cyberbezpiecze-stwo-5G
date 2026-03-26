@@ -1,11 +1,11 @@
 import time
 
-from app.models.orange.auth_models import (
+from src.adapters.orange.schemas.auth import (
     OrangeAuthUserRequest,
     OrangeTokenResponse,
 )
-from app.models.secrets import settings
-from app.networking.http_client import http_client
+from src.bootstrap.secrets import settings
+from src.adapters.networking.http_client import http_client
 from typing import Final, Optional
 from dataclasses import dataclass
 

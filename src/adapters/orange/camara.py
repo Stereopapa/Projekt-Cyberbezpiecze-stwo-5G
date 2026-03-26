@@ -1,12 +1,13 @@
-from app.adapters.orange_auth_adapter import orange_auth_adapter
-from app.models.orange.camara_models import (
+from src.adapters.orange.auth import orange_auth_adapter
+from src.app.ports.orange_port import OrangeCamaraPort
+from src.adapters.orange.schemas.camara import (
     CreateCheckSimSwap,
     CheckSimSwapInfo,
     PhoneNumber,
     CreateSimSwapDate,
     SimSwapInfo,
 )
-from app.networking.http_client import http_client
+from src.adapters.networking.http_client import http_client
 from typing import Final
 
 # For now this camara adapter serves as a single class
@@ -21,7 +22,7 @@ async def _create_auth_json_header() -> dict[str, str]:
     }
 
 
-class OrangeCamaraAdapter:
+class OrangeCamaraAdapter(OrangeCamaraPort):
     def __init__(self) -> None:
         pass
 

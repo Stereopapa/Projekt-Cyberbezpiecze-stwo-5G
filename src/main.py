@@ -4,8 +4,11 @@ from typing import Any
 
 import uvicorn
 from fastapi import FastAPI, Request
+from src.bootstrap.lifespan import lifespan
+from src.api.routes import auth
 
-app: FastAPI = FastAPI()
+app: FastAPI = FastAPI(lifespan=lifespan)
+app.include_router(auth.router)
 
 
 @app.get("/alive")
@@ -30,4 +33,4 @@ async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("src.main:app", host="0.0.0.0", port=8000, reload=True)

@@ -35,3 +35,4 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 disable_error_code = ["import-untyped"]
+explicit_package_bases = true

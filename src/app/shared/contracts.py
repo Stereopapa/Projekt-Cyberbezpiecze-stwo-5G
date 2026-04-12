@@ -15,4 +15,7 @@ class Decision:
 
 @dataclass
 class FeatureSet:
-    last_swape_date: datetime
+    """Cechy z CAMARA / symulatora używane przez silnik decyzji."""
+
+    last_swap_date: datetime
+    sim_swap_reported: bool

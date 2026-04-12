@@ -12,4 +12,4 @@ class FeatureEngine:
             ctx.phone_number
         )
         sim_swap_date: datetime = datetime.fromisoformat(sim_swap_str)
-        return FeatureSet(sim_swap_date)
+        return FeatureSet(last_swape_date=int(sim_swap_date.timestamp()))

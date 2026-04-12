@@ -15,4 +15,12 @@ class Decision:
 
 @dataclass
 class FeatureSet:
-    last_swape_date: datetime
+    last_swape_date: int
+
+
+@dataclass
+class AuthEvent:
+    user_id: int
+    client_id: int
+    decision: Decision
+    feature_set: FeatureSet

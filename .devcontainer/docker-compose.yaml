@@ -29,5 +29,18 @@ services:
     ports:
       - "5432:5432"
 
+  event_store_db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    env_file:
+      - path: ../.env.event_store
+        required: true
+
+    volumes:
+      - event_store_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
 volumes:
   postgres-data:
+  event_store_data:

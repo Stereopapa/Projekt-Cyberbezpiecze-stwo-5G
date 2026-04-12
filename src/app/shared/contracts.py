@@ -1,10 +1,10 @@
-from datetime import datetime
 from dataclasses import dataclass
 
 
 @dataclass
 class AuthContext:
     phone_number: str
+    company_id: int
 
 
 @dataclass
@@ -21,6 +21,6 @@ class FeatureSet:
 @dataclass
 class AuthEvent:
     user_id: int
-    client_id: int
+    company_id: int
     decision: Decision
     feature_set: FeatureSet

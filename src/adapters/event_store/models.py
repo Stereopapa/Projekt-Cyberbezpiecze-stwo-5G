@@ -5,12 +5,8 @@ from typing import Any
 
 from sqlalchemy import (
     ForeignKey,
-    UniqueConstraint,
-    CheckConstraint,
     Integer,
     String,
-    Text,
-    Index,
     Float,
     JSON,
     SmallInteger,
@@ -28,7 +24,7 @@ class Event(Base):
         Integer, primary_key=True, autoincrement=True, nullable=False
     )
     user_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    client_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    company_id: Mapped[int] = mapped_column(Integer, nullable=False)
     timestamp: Mapped[int] = mapped_column(
         Integer, nullable=False, default=lambda: int(time.time())
     )
@@ -40,7 +36,7 @@ class Event(Base):
     def from_domain(cls, event: AuthEvent) -> "Event":
         return cls(
             user_id=event.user_id,
-            client_id=event.client_id,
+            company_id=event.company_id,
             decision=event.decision.res,
             trust_score=event.decision.trust_score,
             features=asdict(event.feature_set),
@@ -49,7 +45,7 @@ class Event(Base):
     def to_domain(self) -> AuthEvent:
         return AuthEvent(
             user_id=self.user_id,
-            client_id=self.client_id,
+            company_id=self.company_id,
             decision=Decision(res=self.decision, trust_score=self.trust_score),
             feature_set=FeatureSet(**self.features),
         )

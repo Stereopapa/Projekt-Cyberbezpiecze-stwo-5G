@@ -1,7 +1,6 @@
 from contextlib import AbstractContextManager
-from typing import Callable, List
+from typing import Callable
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from src.app.shared.contracts import AuthEvent

@@ -1,5 +1,4 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import computed_field
 
 
 class Settings(BaseSettings):

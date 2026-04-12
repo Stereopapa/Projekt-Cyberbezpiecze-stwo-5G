@@ -1,11 +1,21 @@
+import asyncio
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
 from fastapi import FastAPI
-from src.bootstrap.factories import make_orchestrator
+from src.bootstrap.factories import (
+    make_orchestrator,
+    make_event_store,
+    make_queue,
+)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    app.state.orchestrator = await make_orchestrator()
+    event_store = make_event_store()
+    queue = make_queue(event_store)
+    app.state.orchestrator = make_orchestrator(queue)
+
+    task = asyncio.create_task(queue.consume())
     yield
+    task.cancel()

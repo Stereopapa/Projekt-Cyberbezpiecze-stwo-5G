@@ -1,3 +1,4 @@
+import enum
 import time
 from dataclasses import asdict
 from typing import Any
@@ -12,6 +13,8 @@ from sqlalchemy import (
     Index,
     Float,
     JSON,
+    SmallInteger,
+    Enum,
 )
 
 from sqlalchemy.orm import Mapped, mapped_column
@@ -20,7 +23,7 @@ from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
 
 
 class Event(Base):
-    __tablename__ = "event"
+    __tablename__ = "events"
     id: Mapped[int] = mapped_column(
         Integer, primary_key=True, autoincrement=True, nullable=False
     )
@@ -50,3 +53,26 @@ class Event(Base):
             decision=Decision(res=self.decision, trust_score=self.trust_score),
             feature_set=FeatureSet(**self.features),
         )
+
+
+class LabelingMethod(enum.Enum):
+    MANUAL = "manual"
+    SYSTEM = "system"
+    FALLBACK = "fallback"
+
+
+class Label(Base):
+    __tablename__ = "labels"
+    id: Mapped[int] = mapped_column(
+        primary_key=True, nullable=False, autoincrement=True
+    )
+    event_id: Mapped[int] = mapped_column(
+        ForeignKey("events.id"), nullable=False
+    )
+    label_value: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    labeling_method: Mapped[LabelingMethod] = mapped_column(
+        Enum(LabelingMethod), nullable=False
+    )
+    created_at: Mapped[int] = mapped_column(
+        Integer, default=lambda: int(time.time())
+    )

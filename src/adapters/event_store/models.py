@@ -1,4 +1,5 @@
 import enum
+import uuid
 import time
 from dataclasses import asdict
 from typing import Any
@@ -11,6 +12,7 @@ from sqlalchemy import (
     JSON,
     SmallInteger,
     Enum,
+    UUID,
 )
 
 from sqlalchemy.orm import Mapped, mapped_column
@@ -20,8 +22,11 @@ from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
 
 class Event(Base):
     __tablename__ = "events"
-    id: Mapped[int] = mapped_column(
-        Integer, primary_key=True, autoincrement=True, nullable=False
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        primary_key=True,
+        nullable=False,
+        default=uuid.uuid4,
     )
     user_id: Mapped[int] = mapped_column(Integer, nullable=False)
     company_id: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -62,7 +67,7 @@ class Label(Base):
     id: Mapped[int] = mapped_column(
         primary_key=True, nullable=False, autoincrement=True
     )
-    event_id: Mapped[int] = mapped_column(
+    event_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("events.id"), nullable=False
     )
     label_value: Mapped[int] = mapped_column(SmallInteger, nullable=False)

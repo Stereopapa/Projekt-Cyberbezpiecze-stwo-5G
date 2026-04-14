@@ -1,6 +1,8 @@
 __pycache__/
 venv/
 .venv/
+.pytest_cache/
+htmlcov/
 *.pyc
 .env
 .venv
@@ -8,3 +10,6 @@ venv/
 .DS_Store
 .mypy_cache
 .ruff_cache
+.coverage
+.coverage.*
+coverage.xml

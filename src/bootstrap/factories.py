@@ -12,7 +12,7 @@ from src.bootstrap.secrets import settings
 
 
 def make_event_store() -> EventStorePort:
-    return EventStoreAdapter(settings.event_store_database_url)
+    return EventStoreAdapter(settings.event_store.url)
 
 
 def make_queue(event_store: EventStorePort) -> MessageQueuePort:

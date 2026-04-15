@@ -1,4 +1,4 @@
-from src.adapters.event_store.local_pg import EventStoreAdapter
+from src.adapters.event_store.local_pg import LocalEventStoreAdapter
 from src.adapters.message_queue.local import LocalMessageQueueAdapter
 from src.adapters.orange.camara import OrangeCamaraAdapter
 from src.app.engines.decision_engine import DecisionEngine
@@ -11,8 +11,8 @@ from src.app.ports.message_queue import MessageQueuePort
 from src.bootstrap.secrets import settings
 
 
-def make_event_store() -> EventStorePort:
-    return EventStoreAdapter(settings.event_store.url)
+def make_event_store_local() -> LocalEventStoreAdapter:
+    return LocalEventStoreAdapter(settings.event_store.url)
 
 
 def make_queue(event_store: EventStorePort) -> MessageQueuePort:

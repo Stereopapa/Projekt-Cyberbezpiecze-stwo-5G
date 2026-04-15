@@ -1,8 +1,12 @@
-from contextlib import contextmanager
-from typing import Generator
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
+
+from sqlalchemy.ext.asyncio import (
+    async_sessionmaker,
+    AsyncSession,
+    create_async_engine,
+)
 
 from src.adapters.event_store.base import Base
 from src.app.ports.event_store import EventStorePort
@@ -10,24 +14,29 @@ from src.app.shared.contracts import AuthEvent
 from src.adapters.event_store.repositories.events import EventsRepository
 
 
-class EventStoreAdapter(EventStorePort):
+class LocalEventStoreAdapter(EventStorePort):
     def __init__(self, url: str):
-        engine = create_engine(url)
-        self._session_factory = sessionmaker(bind=engine, autoflush=False)
+        self._engine = create_async_engine(url)
+        self._session_factory = async_sessionmaker(
+            bind=self._engine, autoflush=False
+        )
         self._events = EventsRepository(self.get_session)
-        Base.metadata.create_all(bind=engine)
 
-    @contextmanager
-    def get_session(self) -> Generator[Session, None, None]:
+    async def init_models(self) -> None:
+        async with self._engine.begin() as conn:
+            await conn.run_sync(lambda c: Base.metadata.create_all(bind=c))
+
+    @asynccontextmanager
+    async def get_session(self) -> AsyncGenerator[AsyncSession, None]:
         session = self._session_factory()
         try:
             yield session
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
         finally:
-            session.close()
+            await session.close()
 
     async def save_event(self, event: AuthEvent) -> None:
         await self._events.save(event)

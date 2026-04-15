@@ -13,6 +13,7 @@ from sqlalchemy import (
     SmallInteger,
     Enum,
     UUID,
+    BigInteger,
 )
 
 from sqlalchemy.orm import Mapped, mapped_column
@@ -65,7 +66,7 @@ class LabelingMethod(enum.Enum):
 class Label(Base):
     __tablename__ = "labels"
     id: Mapped[int] = mapped_column(
-        primary_key=True, nullable=False, autoincrement=True
+        BigInteger, primary_key=True, nullable=False, autoincrement=True
     )
     event_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("events.id"), nullable=False

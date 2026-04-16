@@ -15,7 +15,7 @@ class Decision:
 
 @dataclass
 class FeatureSet:
-    last_swape_date: int
+    last_sim_swap_date: int
 
 
 @dataclass

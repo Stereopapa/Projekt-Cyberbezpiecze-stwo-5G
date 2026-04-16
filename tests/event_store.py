@@ -9,12 +9,13 @@ async def test_db_event_post() -> None:
     from src.bootstrap.secrets import settings
 
     event_store = LocalEventStoreAdapter(settings.event_store.url)
+    await event_store.init_models()
     event = AuthEvent(
         user_id=0,
         company_id=0,
         decision=Decision(res="Allow", trust_score=0.0),
         feature_set=FeatureSet(
-            last_swape_date=int(datetime.now().timestamp())
+            last_sim_swap_date=int(datetime.now().timestamp())
         ),
     )
 

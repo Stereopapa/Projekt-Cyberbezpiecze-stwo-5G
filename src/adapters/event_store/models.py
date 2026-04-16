@@ -21,6 +21,12 @@ from src.adapters.event_store.base import Base
 from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
 
 
+class LabelingMethod(enum.Enum):
+    MANUAL = "manual"
+    SYSTEM = "system"
+    FALLBACK = "fallback"
+
+
 class Event(Base):
     __tablename__ = "events"
     id: Mapped[uuid.UUID] = mapped_column(
@@ -55,12 +61,6 @@ class Event(Base):
             decision=Decision(res=self.decision, trust_score=self.trust_score),
             feature_set=FeatureSet(**self.features),
         )
-
-
-class LabelingMethod(enum.Enum):
-    MANUAL = "manual"
-    SYSTEM = "system"
-    FALLBACK = "fallback"
 
 
 class Label(Base):

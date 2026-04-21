@@ -7,6 +7,7 @@ def get_orchestrator(request: Request) -> AuthOrchestrator:
     orchestrator: AuthOrchestrator = request.app.state.orchestrator
     return orchestrator
 
+
 async def get_current_company(
     request: Request,
     x_api_key: str = Header(...),

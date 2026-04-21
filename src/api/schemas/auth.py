@@ -10,5 +10,6 @@ class AuthResponse(BaseModel):
     decision: str
     trust_score: float
 
+
 class ValidateAPIKeyResponse(BaseModel):
     company_id: int

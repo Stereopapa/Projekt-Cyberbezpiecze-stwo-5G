@@ -6,7 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.adapters.event_store.models import Company
 
-class CompaniesRepository():
+
+class CompaniesRepository:
     def __init__(
         self,
         get_session: Callable[[], AbstractAsyncContextManager[AsyncSession]],

@@ -15,6 +15,7 @@ async def auth(
 ) -> AuthResponse:
     return await orchestrator.handle(request)
 
+
 @router.get("/validate-api-key", response_model=ValidateAPIKeyResponse)
 async def validate_api_key(
     company_id: int = Depends(get_current_company),

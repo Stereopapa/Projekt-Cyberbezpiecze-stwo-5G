@@ -79,14 +79,14 @@ class Label(Base):
         Integer, default=lambda: int(time.time())
     )
 
+
 class Company(Base):
     __tablename__ = "companies"
 
     id: Mapped[int] = mapped_column(
         Integer, primary_key=True, autoincrement=True
-        )
+    )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     api_key: Mapped[str] = mapped_column(
         String(255), nullable=False, unique=True, index=True
-        )
-    
+    )

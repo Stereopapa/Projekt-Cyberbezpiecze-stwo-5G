@@ -5,13 +5,16 @@ from src.app.engines.feature_engine import FeatureEngine
 from src.adapters.decision.local import LocalDecisionAdapter
 from src.adapters.feature.local import LocalFeatureAdapter
 from src.app.auth_orchestrator import AuthOrchestrator
+from src.bootstrap.secrets import settings
 
 
 async def make_orchestrator() -> AuthOrchestrator:
     decision_engine = DecisionEngine()
-
-    #orange = OrangeCamaraAdapter()
-    orange = OrangeSimulatorAdapter()
+    orange = (
+        OrangeSimulatorAdapter()
+        if settings.use_orange_mock
+        else OrangeCamaraAdapter()
+    )
     feature_engine = FeatureEngine(orange)
 
     decision = LocalDecisionAdapter(decision_engine)

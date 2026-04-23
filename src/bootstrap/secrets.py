@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     postgres_db: str
     client_secret: str
     authorization_header: str
+    use_orange_mock: bool = False
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8"
     )

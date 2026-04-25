@@ -75,9 +75,11 @@ jobs:
       - run: uv python install 3.12
       - run: uv sync --locked --all-extras
 
+      - name: Prepare test env variables
       - run: |
           echo "CLIENT_SECRET=mock_secret" > .env
           echo "AUTHORIZATION_HEADER=mock_header" >> .env
+          cp .env.event_store.test .env.event_store
 
       - name: Run tests
         run: uv run pytest --cov=src

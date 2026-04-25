@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   code-analysis:
-    name: Check for code analysis issues
+    name: Code Analysis
     runs-on: ubuntu-latest
 
     steps:
@@ -41,3 +41,45 @@ jobs:
 
       - name: type checking checks
         run: uv run mypy src/
+
+  tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+
+    services:
+      event_store_db:
+        image: postgres:18-alpine
+
+        env:
+          POSTGRES_USER: dev
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: event_store_db
+
+        ports:
+          - "5433:5432"
+
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.10.9"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - run: uv python install 3.12
+      - run: uv sync --locked --all-extras
+
+      - name: Prepare test env variables
+        run: |
+          echo "CLIENT_SECRET=mock_secret" > .env
+          echo "AUTHORIZATION_HEADER=mock_header" >> .env
+          cp .env.event_store.test .env.event_store
+
+      - name: Run tests
+        run: uv run pytest --cov=src

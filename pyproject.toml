@@ -35,10 +35,6 @@ package = false
 line-length = 79
 target-version = "py312"
 
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-addopts = "--tb=short"
-
 [tool.mypy]
 python_version = "3.12"
 strict = true

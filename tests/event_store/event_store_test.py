@@ -6,9 +6,9 @@ from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
 
 async def test_db_event_post() -> None:
     from src.adapters.event_store.local_pg import LocalEventStoreAdapter
-    from src.bootstrap.secrets import settings
+    from src.bootstrap.secrets import get_settings
 
-    event_store = LocalEventStoreAdapter(settings.event_store.url)
+    event_store = LocalEventStoreAdapter(get_settings().event_store.url)
     await event_store.init_models()
     event = AuthEvent(
         user_id=0,

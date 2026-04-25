@@ -45,6 +45,25 @@ jobs:
   tests:
     name: Unit Tests
     runs-on: ubuntu-latest
+
+    services:
+      event_store_db:
+        image: postgres:18-alpine
+
+        env:
+          POSTGRES_USER: dev
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: event_store_db
+
+        ports:
+          - "5433:5432"
+
+        oprtions: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7

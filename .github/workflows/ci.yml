@@ -58,7 +58,7 @@ jobs:
         ports:
           - "5433:5432"
 
-        oprtions: >-
+        options: >-
           --health-cmd pg_isready
           --health-interval 10s
           --health-timeout 5s

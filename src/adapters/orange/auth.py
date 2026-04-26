@@ -4,7 +4,7 @@ from src.adapters.orange.schemas.auth import (
     OrangeAuthUserRequest,
     OrangeTokenResponse,
 )
-from src.bootstrap.secrets import settings
+from src.bootstrap.secrets import get_settings
 from src.adapters.networking.http_client import http_client
 from typing import Final, Optional
 from dataclasses import dataclass
@@ -59,6 +59,7 @@ class OrangeAuthAdapter:
         return token.auth_header_form
 
     async def _request_orange_user_token(self) -> OrangeTokenResponse:
+        settings = get_settings()
         url: Final = (
             "https://api.orange.com/openidconnect/playground/v1.0/token"
         )
@@ -79,6 +80,7 @@ class OrangeAuthAdapter:
         return OrangeTokenResponse.model_validate(response.body)
 
     async def _request_orange_admin_token(self) -> OrangeTokenResponse:
+        settings = get_settings()
         url: Final = "https://api.orange.com/oauth/v3/token"
         headers: dict[str, str] = {
             "Authorization": settings.authorization_header,

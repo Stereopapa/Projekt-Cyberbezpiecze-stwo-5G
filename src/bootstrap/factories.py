@@ -8,11 +8,12 @@ from src.adapters.feature.local import LocalFeatureAdapter
 from src.app.auth_orchestrator import AuthOrchestrator
 from src.app.ports.event_store import EventStorePort
 from src.app.ports.message_queue import MessageQueuePort
-from src.bootstrap.secrets import settings
+from src.bootstrap.secrets import get_settings
 from src.adapters.auth.postgres import PostgresAPIKeyValidator
 
 
 def make_event_store_local() -> LocalEventStoreAdapter:
+    settings = get_settings()
     return LocalEventStoreAdapter(settings.event_store.url)
 
 
@@ -33,4 +34,5 @@ def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
 
 
 def make_api_key_validator() -> PostgresAPIKeyValidator:
+    settings = get_settings()
     return PostgresAPIKeyValidator(settings.event_store.url)

@@ -14,7 +14,6 @@ services:
       - path: ../.env
         required: false
 
-
   event_store_db:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -27,5 +26,18 @@ services:
     ports:
       - "5433:5432"
 
+  company_info_db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    env_file:
+      - path: ../.env.company_info
+        required: true
+
+    volumes:
+      - company_info_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+
 volumes:
   event_store_data:
+  company_info_data:

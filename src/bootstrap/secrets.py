@@ -17,6 +17,8 @@ class DatabaseSettings(BaseSettings):
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
 
+    model_config = SettingsConfigDict(extra="ignore")
+
 
 class Settings(BaseSettings):
     # orange
@@ -26,9 +28,14 @@ class Settings(BaseSettings):
     event_store: DatabaseSettings = Field(
         default_factory=lambda: DatabaseSettings(_env_file=".env.event_store")
     )
+    company_info: DatabaseSettings = Field(
+        default_factory=lambda: DatabaseSettings(
+            _env_file=".env.company_info", _env_prefix="COMPANY_INFO_"
+        )
+    )
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8"
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
 

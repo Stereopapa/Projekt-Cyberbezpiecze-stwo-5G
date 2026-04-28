@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -16,6 +17,8 @@ class Decision:
 @dataclass
 class FeatureSet:
     last_sim_swap_date: int
+    user_feature_baselines: dict[str, Any] | None = None
+    geolocation_info: dict[str, Any] | None = None
 
 
 @dataclass

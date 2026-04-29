@@ -1,16 +1,38 @@
+from pydantic import Field
+from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
     postgres_user: str
     postgres_password: str
     postgres_db: str
+    postgres_host: str
+    postgres_port: int
+
+    @property
+    def url(self) -> str:
+        return (
+            f"postgresql+asyncpg://{self.postgres_user}:{self.postgres_password}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        )
+
+
+class Settings(BaseSettings):
+    # orange
     client_secret: str
     authorization_header: str
     use_orange_mock: bool = False
+
+    event_store: DatabaseSettings = Field(
+        default_factory=lambda: DatabaseSettings(_env_file=".env.event_store")
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8"
     )
 
 
-settings: Settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

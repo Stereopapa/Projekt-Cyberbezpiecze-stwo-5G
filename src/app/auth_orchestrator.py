@@ -36,5 +36,5 @@ class AuthOrchestrator:
             )
         )
         return AuthResponse(
-            decision=decision.res, trust_score=decision.trust_score
+            decision=decision.verdict.value, trust_score=decision.trust_score
         )

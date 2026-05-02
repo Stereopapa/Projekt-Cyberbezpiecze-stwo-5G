@@ -53,7 +53,9 @@ class TestOrangeSimulatorAdapter:
         await add_number(phone, when)
 
         max_age_hours = 7 * 24
-        assert await adapter.check_phone_sim_swap(phone, max_age_hours) is False
+        assert (
+            await adapter.check_phone_sim_swap(phone, max_age_hours) is False
+        )
 
     async def test_add_number_updates_existing_row(self) -> None:
         adapter = OrangeSimulatorAdapter()

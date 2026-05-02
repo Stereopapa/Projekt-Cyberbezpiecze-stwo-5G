@@ -7,7 +7,6 @@ from src.app.engines.feature_engine import FeatureEngine
 from src.adapters.decision.local import LocalDecisionAdapter
 from src.adapters.feature.local import LocalFeatureAdapter
 from src.app.auth_orchestrator import AuthOrchestrator
-from src.bootstrap.secrets import settings
 from src.app.ports.event_store import EventStorePort
 from src.app.ports.message_queue import MessageQueuePort
 from src.bootstrap.secrets import get_settings
@@ -24,9 +23,10 @@ def make_queue(event_store: EventStorePort) -> MessageQueuePort:
 
 def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
     decision_engine = DecisionEngine()
+    cfg = get_settings()
     orange = (
         OrangeSimulatorAdapter()
-        if settings.use_orange_mock
+        if cfg.use_orange_mock
         else OrangeCamaraAdapter()
     )
     feature_engine = FeatureEngine(orange)

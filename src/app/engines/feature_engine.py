@@ -1,6 +1,7 @@
-from src.app.shared.contracts import AuthContext, FeatureSet
+from datetime import UTC, datetime
+
 from src.app.ports.orange_port import OrangeCamaraPort
-from datetime import datetime
+from src.app.shared.contracts import AuthContext, FeatureSet
 
 
 # Okno zgodne z typowym użyciem CAMARA „check” (godziny).
@@ -20,7 +21,13 @@ class FeatureEngine:
         reported: bool = await self.orange.check_phone_sim_swap(
             phone, _DEFAULT_SIM_SWAP_MAX_AGE_HOURS
         )
+        sim_swap_utc = (
+            sim_swap_date
+            if sim_swap_date.tzinfo is not None
+            else sim_swap_date.replace(tzinfo=UTC)
+        )
         return FeatureSet(
-            last_swap_date=sim_swap_date,
+            last_swap_date=sim_swap_utc,
             sim_swap_reported=reported,
+            last_sim_swap_date=int(sim_swap_utc.timestamp()),
         )

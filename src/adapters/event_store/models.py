@@ -1,7 +1,7 @@
 import enum
-import uuid
 import time
-from dataclasses import asdict
+import uuid
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
@@ -19,6 +19,27 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 from src.adapters.event_store.base import Base
 from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
+
+
+def _feature_set_to_storable(fs: FeatureSet) -> dict[str, Any]:
+    return {
+        "last_swap_date": fs.last_swap_date.isoformat(),
+        "sim_swap_reported": fs.sim_swap_reported,
+        "last_sim_swap_date": fs.last_sim_swap_date,
+    }
+
+
+def _feature_set_from_storable(data: dict[str, Any]) -> FeatureSet:
+    raw_last = data["last_swap_date"]
+    if isinstance(raw_last, str):
+        last_swap = datetime.fromisoformat(raw_last.replace("Z", "+00:00"))
+    else:
+        last_swap = raw_last
+    return FeatureSet(
+        last_swap_date=last_swap,
+        sim_swap_reported=data["sim_swap_reported"],
+        last_sim_swap_date=data["last_sim_swap_date"],
+    )
 
 
 class LabelingMethod(enum.Enum):
@@ -51,7 +72,7 @@ class Event(Base):
             company_id=event.company_id,
             decision=event.decision.res,
             trust_score=event.decision.trust_score,
-            features=asdict(event.feature_set),
+            features=_feature_set_to_storable(event.feature_set),
         )
 
     def to_domain(self) -> AuthEvent:
@@ -59,7 +80,7 @@ class Event(Base):
             user_id=self.user_id,
             company_id=self.company_id,
             decision=Decision(res=self.decision, trust_score=self.trust_score),
-            feature_set=FeatureSet(**self.features),
+            feature_set=_feature_set_from_storable(self.features),
         )
 
 

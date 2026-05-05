@@ -5,7 +5,10 @@ from src.adapters.orange.schemas.auth import (
     OrangeTokenResponse,
 )
 from src.bootstrap.secrets import get_settings
-from src.adapters.networking.http_client import http_client
+from src.adapters.networking.http_client import (
+    http_client,
+    HttpRequest
+)
 from typing import Final, Optional
 from dataclasses import dataclass
 
@@ -64,36 +67,28 @@ class OrangeAuthAdapter:
             "https://api.orange.com/openidconnect/playground/v1.0/token"
         )
 
-        headers: dict[str, str] = {
-            "Authorization": settings.authorization_header,
-            "Content-Type": "application/x-www-form-urlencoded",
-            "Accept": "application/json",
-        }
-
         request_payload = OrangeAuthUserRequest().model_dump()
-        response = await http_client.send_http_request(
-            url,
+        request = (HttpRequest(
+            uri=url,
             method="POST",
-            headers=headers,
-            payload=request_payload,
+            payload=request_payload
         )
+            .add_header("Authorization", settings.authorization_header)
+            .add_header("Content-Type", "application/x-www-form-urlencoded")
+            .add_header("Accept", "application/json"))
+
+        response = await http_client.send_request(request)
         return OrangeTokenResponse.model_validate(response.body)
 
     async def _request_orange_admin_token(self) -> OrangeTokenResponse:
         settings = get_settings()
         url: Final = "https://api.orange.com/oauth/v3/token"
-        headers: dict[str, str] = {
-            "Authorization": settings.authorization_header,
-            "Content-Type": "application/x-www-form-urlencoded",
-        }
-
         request_payload = OrangeAuthUserRequest().model_dump()
-        response = await http_client.send_http_request(
-            url,
-            method="POST",
-            headers=headers,
-            payload=request_payload,
-        )
+        request = (HttpRequest(url, "POST", payload=request_payload)
+                   .add_header("Authorization", settings.authorization_header)
+                   .add_header("Content-Type", "application/x-www-form-urlencoded"))
+
+        response = await http_client.send_request(request)
 
         return OrangeTokenResponse.model_validate(response.body)
 

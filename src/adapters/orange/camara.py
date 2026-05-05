@@ -1,3 +1,5 @@
+from typing import Final
+
 from src.adapters.orange.auth import orange_auth_adapter
 from src.app.ports.orange_port import OrangeCamaraPort
 from src.adapters.orange.schemas.camara import (
@@ -7,19 +9,22 @@ from src.adapters.orange.schemas.camara import (
     CreateSimSwapDate,
     SimSwapInfo,
 )
-from src.adapters.networking.http_client import http_client
-from typing import Final
+from src.adapters.networking.http_client import (
+    http_client,
+    HttpRequest,
+    HttpHeader
+)
 
 # For now this camara adapter serves as a single class
 # but perhaps we want to split it into sub modules for each
 # individual api? e.g. separate class for Sim Swap, KYC Match etc.
 
 
-async def _create_auth_json_header() -> dict[str, str]:
-    return {
-        "Authorization": await orange_auth_adapter.get_user_token(),
-        "Content-Type": "application/json",
-    }
+async def _create_auth_json_headers() -> list[HttpHeader]:
+    return [
+        HttpHeader("Authorization", await orange_auth_adapter.get_user_token()),
+        HttpHeader("Content-Type", "application/json"),
+    ]
 
 
 class OrangeCamaraAdapter(OrangeCamaraPort):
@@ -36,12 +41,11 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
             phoneNumber=PhoneNumber(phone_number), maxAge=max_age
         )
 
-        headers = await _create_auth_json_header()
+        headers = await _create_auth_json_headers()
 
         payload = sim_swap_req.model_dump()
-        response = await http_client.send_http_request(
-            url, method="POST", headers=headers, payload=payload
-        )
+        request = HttpRequest(url, "POST", headers=headers, payload=payload)
+        response = await http_client.send_request(request)
 
         check_response = CheckSimSwapInfo.model_validate(response.body)
         return check_response.swapped
@@ -52,11 +56,10 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
             phoneNumber=PhoneNumber(phone_number)
         )
 
-        headers = await _create_auth_json_header()
+        headers = await _create_auth_json_headers()
         payload = sim_swap_date_req.model_dump()
-        response = await http_client.send_http_request(
-            url, method="POST", headers=headers, payload=payload
-        )
+        request = HttpRequest(url, "POST", headers=headers, payload=payload)
+        response = await http_client.send_request(request)
 
         response_info = SimSwapInfo.model_validate(response.body)
         sim_swap_date = response_info.latestSimChange

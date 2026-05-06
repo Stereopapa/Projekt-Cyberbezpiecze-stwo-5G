@@ -11,7 +11,7 @@ async def test_validate_api_key_invalid():
     ) as client:
         async with app.router.lifespan_context(app):
             response = await client.get(
-                "/auth/validate-api-key",
+                "/validate-api-key",
                 headers={"x-api-key": "invalid_key"},
             )
 
@@ -24,6 +24,6 @@ async def test_validate_api_key_missing_header() -> None:
         transport=ASGITransport(app=app),
         base_url="http://test",
     ) as client:
-        response = await client.get("/auth/validate-api-key")
+        response = await client.get("/validate-api-key")
 
     assert response.status_code == 422

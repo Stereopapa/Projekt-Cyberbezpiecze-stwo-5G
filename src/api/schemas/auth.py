@@ -12,4 +12,4 @@ class AuthResponse(BaseModel):
 
 
 class ValidateAPIKeyResponse(BaseModel):
-    company_id: int
+    valid: bool

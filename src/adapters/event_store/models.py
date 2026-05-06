@@ -88,5 +88,5 @@ class Company(Base):
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     api_key: Mapped[str] = mapped_column(
-        String(255), nullable=False, unique=True, index=True
+        String(255), nullable=True, unique=True, index=True
     )

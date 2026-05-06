@@ -1,9 +1,9 @@
 import asyncio
+from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 from src.bootstrap.factories import make_api_key_validator
 
-from fastapi import FastAPI
 from src.bootstrap.factories import (
     make_orchestrator,
     make_event_store_local,

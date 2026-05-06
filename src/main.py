@@ -8,7 +8,7 @@ from src.bootstrap.lifespan import lifespan
 from src.api.routes import auth
 
 app: FastAPI = FastAPI(lifespan=lifespan)
-app.include_router(auth.router, prefix="/auth")
+app.include_router(auth.router)
 
 
 @app.get("/alive")

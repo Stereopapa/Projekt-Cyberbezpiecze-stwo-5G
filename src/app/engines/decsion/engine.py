@@ -38,7 +38,15 @@ class DecisionEngine:
 
     def _make_decision(self, ctx: DecisionContext) -> Decision:
         if ctx.verdict is not None:
+            match ctx.verdict:
+                case Verdict.STEP_UP:
+                    ctx.trust_score = self._step_up_threshold
+                case Verdict.DENY:
+                    ctx.trust_score = 0.0
+                case Verdict.ALLOW:
+                    ctx.trust_score = self._allow_threshold
             return Decision(ctx.verdict, ctx.trust_score)
+
         verdict: Verdict
         match ctx.trust_score:
             case s if s >= self._allow_threshold:

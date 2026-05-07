@@ -1,5 +1,11 @@
 # Supervised Algorithms
 
+## Data Used
+
+### 1. Camara Orange API
+
+-
+
 ## Gradient Boosting Training
 
 ### 1. Pre-processing and Initialization

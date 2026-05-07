@@ -1,4 +1,4 @@
-from src.app.engines.decsion.rules import Rule
+from src.app.engines.decision.rules import Rule
 from src.app.ports.ml_scorer import MLScorerPort
 from src.app.shared.contracts import (
     FeatureSet,

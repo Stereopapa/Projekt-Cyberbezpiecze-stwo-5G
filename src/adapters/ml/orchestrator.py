@@ -1,6 +1,6 @@
 import asyncio
 
-from src.app.engines.decsion.ml_model import MLModel
+from src.app.engines.decision.ml_model import MLModel
 from src.app.ports.ml_scorer import MLScorerPort
 from src.app.shared.contracts import FeatureSet
 

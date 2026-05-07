@@ -7,7 +7,6 @@ from typing import Any
 from sqlalchemy import (
     ForeignKey,
     Integer,
-    String,
     Float,
     JSON,
     SmallInteger,

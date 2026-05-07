@@ -2,13 +2,12 @@ from src.adapters.event_store.local_pg import LocalEventStoreAdapter
 from src.adapters.message_queue.local import LocalMessageQueueAdapter
 from src.adapters.ml.orchestrator import MLOrchestrator
 from src.adapters.orange.camara import OrangeCamaraAdapter
-from src.app.engines.decsion.engine import DecisionEngine
-from src.app.engines.decsion.rules import BlockRecentSimSwap
+from src.app.engines.decision.engine import DecisionEngine
+from src.app.engines.decision.rules import BlockRecentSimSwap
 from src.app.engines.feature_engine import FeatureEngine
 from src.adapters.decision.local import LocalDecisionAdapter
 from src.adapters.feature.local import LocalFeatureAdapter
 from src.app.auth_orchestrator import AuthOrchestrator
-from src.app.ports import ml_scorer
 from src.app.ports.event_store import EventStorePort
 from src.app.ports.message_queue import MessageQueuePort
 from src.app.shared.constants import UNIX_HOUR

@@ -3,7 +3,6 @@ from abc import ABC, abstractmethod
 
 from src.app.shared.contracts import (
     DecisionContext,
-    Decision,
     FeatureSet,
     Verdict,
 )

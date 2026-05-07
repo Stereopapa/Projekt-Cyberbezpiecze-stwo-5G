@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     # orange
     client_secret: str
     authorization_header: str
+    use_orange_mock: bool = False
 
     # decision engine
     trust_threshold_allow: float
@@ -32,7 +33,9 @@ class Settings(BaseSettings):
     )
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8"
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
     )
 
 

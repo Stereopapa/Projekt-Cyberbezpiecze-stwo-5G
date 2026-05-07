@@ -1,6 +1,7 @@
-from src.app.shared.contracts import AuthContext, FeatureSet
-from src.app.ports.orange_port import OrangeCamaraPort
 from datetime import datetime
+
+from src.app.ports.orange_port import OrangeCamaraPort
+from src.app.shared.contracts import AuthContext, FeatureSet
 
 
 class FeatureEngine:

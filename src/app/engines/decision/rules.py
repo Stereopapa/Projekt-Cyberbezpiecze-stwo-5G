@@ -25,7 +25,7 @@ class BlockRecentSimSwap(Rule):
     ) -> DecisionContext:
         if (
             int(time.time()) - self._time_threshold
-            < features.last_sim_swap_date
+            > features.last_sim_swap_date
         ):
             ctx.verdict = Verdict.DENY
         return ctx

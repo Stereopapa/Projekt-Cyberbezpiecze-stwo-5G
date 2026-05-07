@@ -1,3 +1,4 @@
+from src.adapters.orange_simulator.adapter import OrangeSimulatorAdapter
 from src.adapters.event_store.local_pg import LocalEventStoreAdapter
 from src.adapters.message_queue.local import LocalMessageQueueAdapter
 from src.adapters.ml.orchestrator import MLOrchestrator
@@ -35,8 +36,12 @@ def make_decision_engine() -> DecisionEngine:
 
 def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
     decision_engine = make_decision_engine()
-
-    orange = OrangeCamaraAdapter()
+    cfg = get_settings()
+    orange = (
+        OrangeSimulatorAdapter()
+        if cfg.use_orange_mock
+        else OrangeCamaraAdapter()
+    )
     feature_engine = FeatureEngine(orange)
 
     decision = LocalDecisionAdapter(decision_engine)

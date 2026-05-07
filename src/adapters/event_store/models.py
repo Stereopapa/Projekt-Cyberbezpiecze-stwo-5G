@@ -7,7 +7,6 @@ from typing import Any
 from sqlalchemy import (
     ForeignKey,
     Integer,
-    String,
     Float,
     JSON,
     SmallInteger,
@@ -18,7 +17,7 @@ from sqlalchemy import (
 
 from sqlalchemy.orm import Mapped, mapped_column
 from src.adapters.event_store.base import Base
-from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
+from src.app.shared.contracts import AuthEvent, Decision, FeatureSet, Verdict
 
 
 class LabelingMethod(enum.Enum):
@@ -41,7 +40,7 @@ class Event(Base):
         Integer, nullable=False, default=lambda: int(time.time())
     )
     features: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
-    decision: Mapped[str] = mapped_column(String(10), nullable=False)
+    decision: Mapped[Verdict] = mapped_column(Enum(Verdict), nullable=False)
     trust_score: Mapped[float] = mapped_column(Float, nullable=False)
 
     @classmethod
@@ -49,7 +48,7 @@ class Event(Base):
         return cls(
             user_id=event.user_id,
             company_id=event.company_id,
-            decision=event.decision.res,
+            decision=event.decision.verdict,
             trust_score=event.decision.trust_score,
             features=asdict(event.feature_set),
         )
@@ -58,7 +57,9 @@ class Event(Base):
         return AuthEvent(
             user_id=self.user_id,
             company_id=self.company_id,
-            decision=Decision(res=self.decision, trust_score=self.trust_score),
+            decision=Decision(
+                verdict=self.decision, trust_score=self.trust_score
+            ),
             feature_set=FeatureSet(**self.features),
         )
 

@@ -77,8 +77,7 @@ jobs:
 
       - name: Prepare test env variables
         run: |
-          echo "CLIENT_SECRET=mock_secret" > .env
-          echo "AUTHORIZATION_HEADER=mock_header" >> .env
+          cp .env.test .env
           cp .env.event_store.test .env.event_store
 
       - name: Run tests

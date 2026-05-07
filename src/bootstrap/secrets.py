@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     client_secret: str
     authorization_header: str
 
+    # decision engine
+    trust_threshold_allow: float
+    trust_threshold_step_up: float
+
     event_store: DatabaseSettings = Field(
         default_factory=lambda: DatabaseSettings(_env_file=".env.event_store")
     )

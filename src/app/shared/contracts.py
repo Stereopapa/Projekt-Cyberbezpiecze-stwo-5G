@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from enum import Enum
 
 
 @dataclass
@@ -7,9 +8,21 @@ class AuthContext:
     company_id: int
 
 
+class Verdict(Enum):
+    ALLOW = "Allow"
+    DENY = "Deny"
+    STEP_UP = "Step-Up"
+
+
 @dataclass
 class Decision:
-    res: str
+    verdict: Verdict
+    trust_score: float
+
+
+@dataclass
+class DecisionContext:
+    verdict: Verdict | None
     trust_score: float
 
 

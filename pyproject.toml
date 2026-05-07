@@ -32,7 +32,7 @@ dev = [
 package = false
 
 [tool.ruff]
-line-length = 88
+line-length = 79
 target-version = "py312"
 
 [tool.mypy]

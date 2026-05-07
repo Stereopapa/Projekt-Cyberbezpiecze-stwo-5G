@@ -7,6 +7,8 @@ from fastapi import FastAPI, Request
 from src.bootstrap.lifespan import lifespan
 from src.api.routes import auth
 
+from src.adapters.orange import OrangeCamaraAdapter
+
 app: FastAPI = FastAPI(lifespan=lifespan)
 app.include_router(auth.router)
 
@@ -30,6 +32,34 @@ async def echo(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
         },
         "received_body": payload,
     }
+
+
+@app.get("/ds-check")
+async def ds_check() -> dict[str, Any]:
+    adapter = await OrangeCamaraAdapter.create()
+    res = await adapter.device_swap.check("+99012345678", 240)
+    return {"swapped": res}
+
+
+@app.get("/ds-retrieve")
+async def ds_retrieve() -> dict[str, Any]:
+    adapter = await OrangeCamaraAdapter.create()
+    res = await adapter.device_swap.retrieve_date("+99012345678")
+    return {"lastSwap": res.latestDeviceChange, "window": res.monitoredPeriod}
+
+
+@app.get("/ss-check")
+async def ss_check() -> dict[str, Any]:
+    adapter = await OrangeCamaraAdapter.create()
+    res = await adapter.sim_swap.check("+99012345678", max_age=240)
+    return {"swapped": res}
+
+
+@app.get("/ss-retrieve")
+async def ss_retrieve() -> dict[str, Any]:
+    adapter = await OrangeCamaraAdapter.create()
+    res = await adapter.sim_swap.retrieve_date("+99012345678")
+    return {"lastSwap": res}
 
 
 if __name__ == "__main__":

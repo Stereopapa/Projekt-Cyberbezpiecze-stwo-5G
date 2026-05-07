@@ -1,6 +1,6 @@
 from src.adapters.event_store.local_pg import LocalEventStoreAdapter
 from src.adapters.message_queue.local import LocalMessageQueueAdapter
-from src.adapters.orange.camara import OrangeCamaraAdapter
+from src.adapters.orange import OrangeCamaraAdapter
 from src.app.engines.decision_engine import DecisionEngine
 from src.app.engines.feature_engine import FeatureEngine
 from src.adapters.decision.local import LocalDecisionAdapter
@@ -20,10 +20,10 @@ def make_queue(event_store: EventStorePort) -> MessageQueuePort:
     return LocalMessageQueueAdapter(event_store)
 
 
-def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
+async def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
     decision_engine = DecisionEngine()
 
-    orange = OrangeCamaraAdapter()
+    orange = await OrangeCamaraAdapter.create()
     feature_engine = FeatureEngine(orange)
 
     decision = LocalDecisionAdapter(decision_engine)

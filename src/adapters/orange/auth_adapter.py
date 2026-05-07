@@ -1,16 +1,13 @@
 import time
+from typing import Final, Optional
+from dataclasses import dataclass
 
 from src.adapters.orange.schemas.auth import (
     OrangeAuthUserRequest,
     OrangeTokenResponse,
 )
 from src.bootstrap.secrets import get_settings
-from src.adapters.networking.http_client import (
-    http_client,
-    HttpRequest
-)
-from typing import Final, Optional
-from dataclasses import dataclass
+from src.adapters.networking.http_client import HttpClient, HttpRequest
 
 
 @dataclass
@@ -35,11 +32,13 @@ def _token_from_response(response: OrangeTokenResponse) -> OrangeToken:
 
 
 class OrangeAuthAdapter:
-    def __init__(self) -> None:
+    def __init__(self, http_client: HttpClient) -> None:
         # This is temporary implementation just for test use
         # Ultimately tokens will be store in database
         self._temp_user_access_token: Optional[OrangeToken] = None
         self._temp_admin_access_token: Optional[OrangeToken] = None
+
+        self._http_client = http_client
 
     async def get_user_token(self) -> str:
         if self._temp_user_access_token:
@@ -68,29 +67,26 @@ class OrangeAuthAdapter:
         )
 
         request_payload = OrangeAuthUserRequest().model_dump()
-        request = (HttpRequest(
-            uri=url,
-            method="POST",
-            payload=request_payload
-        )
+        request = (
+            HttpRequest(uri=url, method="POST", payload=request_payload)
             .add_header("Authorization", settings.authorization_header)
             .add_header("Content-Type", "application/x-www-form-urlencoded")
-            .add_header("Accept", "application/json"))
+            .add_header("Accept", "application/json")
+        )
 
-        response = await http_client.send_request(request)
+        response = await self._http_client.send_request(request)
         return OrangeTokenResponse.model_validate(response.body)
 
     async def _request_orange_admin_token(self) -> OrangeTokenResponse:
         settings = get_settings()
         url: Final = "https://api.orange.com/oauth/v3/token"
         request_payload = OrangeAuthUserRequest().model_dump()
-        request = (HttpRequest(url, "POST", payload=request_payload)
-                   .add_header("Authorization", settings.authorization_header)
-                   .add_header("Content-Type", "application/x-www-form-urlencoded"))
+        request = (
+            HttpRequest(url, "POST", payload=request_payload)
+            .add_header("Authorization", settings.authorization_header)
+            .add_header("Content-Type", "application/x-www-form-urlencoded")
+        )
 
-        response = await http_client.send_request(request)
+        response = await self._http_client.send_request(request)
 
         return OrangeTokenResponse.model_validate(response.body)
-
-
-orange_auth_adapter = OrangeAuthAdapter()

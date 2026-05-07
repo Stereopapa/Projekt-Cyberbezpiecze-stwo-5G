@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Self
 
 
 class HttpStatusCode(int, Enum):
@@ -10,9 +11,9 @@ class HttpStatusCode(int, Enum):
     BAD_GATEWAY = 502
     UNDEFINED = 0
 
-
-def to_status_code_enum(status_code: int) -> HttpStatusCode:
-    try:
-        return HttpStatusCode(status_code)
-    except ValueError:
-        return HttpStatusCode.UNDEFINED
+    @classmethod
+    def from_integer(cls, value: int) -> Self:
+        try:
+            return cls(value)
+        except ValueError:
+            return cls(HttpStatusCode.UNDEFINED)

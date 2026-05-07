@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, RootModel, Field
 
 
@@ -20,6 +22,24 @@ class CreateSimSwapDate(BaseModel):
 
 class SimSwapInfo(BaseModel):
     latestSimChange: str | None
+
+
+class DeviceSwapInfo(BaseModel):
+    latestDeviceChange: datetime | None
+    monitoredPeriod: int
+
+
+class CreateDeviceSwapDate(BaseModel):
+    phoneNumber: PhoneNumber
+
+
+class CreateCheckDeviceSwap(BaseModel):
+    maxAge: int
+    phoneNumber: PhoneNumber
+
+
+class CheckDeviceSwapInfo(BaseModel):
+    swapped: bool
 
 
 class OrangeErrorInfo(BaseModel):

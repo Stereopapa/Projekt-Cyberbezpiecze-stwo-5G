@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     event_store = make_event_store_local()
     await event_store.init_models()
     queue = make_queue(event_store)
-    app.state.orchestrator = make_orchestrator(queue)
+    app.state.orchestrator = await make_orchestrator(queue)
 
     task = asyncio.create_task(queue.consume())
     yield

@@ -4,9 +4,8 @@ import httpx
 
 
 from .request import HttpRequest, HttpMethodType
-from .status import to_status_code_enum
+from .status import HttpStatusCode
 from .response import HttpResponse
-from .exceptions import HttpClientException
 
 
 class HttpClient:
@@ -18,15 +17,17 @@ class HttpClient:
 
     async def send_request(self, req: HttpRequest) -> HttpResponse:
         httpx_headers = [(h.name, h.value) for h in req.headers]
-        is_form_data = req.get_header(
-            "Content-Type") == "application/x-www-form-urlencoded"
+        is_form_data = (
+            req.get_header("Content-Type")
+            == "application/x-www-form-urlencoded"
+        )
 
         return await self._send_httpx_request(
-            url=req.uri,
+            url=req.uri_parsed,
             method=req.method,
             is_form_data=is_form_data,
             headers=httpx_headers,
-            payload=req.payload
+            payload=req.payload,
         )
 
     async def _send_httpx_request(
@@ -52,16 +53,8 @@ class HttpClient:
         except ValueError:
             parsed_data = None
 
-        if not response.is_success:
-            raise HttpClientException(
-                status_code=response.status_code, url=url, res_data=parsed_data
-            )
-
         return HttpResponse(
-            status_code=to_status_code_enum(response.status_code),
+            status_code=HttpStatusCode.from_integer(response.status_code),
             is_success=response.is_success,
             body=parsed_data,
         )
-
-
-http_client: HttpClient = HttpClient()

@@ -1,4 +1,4 @@
-from .http_client import HttpClient, http_client
+from .http_client import HttpClient
 from .request import HttpRequest, HttpHeader
 from .response import HttpResponse
 from .status import HttpStatusCode
@@ -11,5 +11,5 @@ __all__ = [
     "HttpHeader",
     "HttpResponse",
     "HttpStatusCode",
-    "HttpClientException"
+    "HttpClientException",
 ]

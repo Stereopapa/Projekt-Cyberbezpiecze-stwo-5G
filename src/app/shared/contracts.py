@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from enum import Enum
 
 
 @dataclass
@@ -8,18 +8,26 @@ class AuthContext:
     company_id: int
 
 
+class Verdict(Enum):
+    ALLOW = "Allow"
+    DENY = "Deny"
+    STEP_UP = "Step-Up"
+
+
 @dataclass
 class Decision:
-    res: str
+    verdict: Verdict
+    trust_score: float
+
+
+@dataclass
+class DecisionContext:
+    verdict: Verdict | None
     trust_score: float
 
 
 @dataclass
 class FeatureSet:
-    """Cechy z CAMARA / symulatora używane przez silnik decyzji."""
-
-    last_swap_date: datetime
-    sim_swap_reported: bool
     last_sim_swap_date: int
 
 

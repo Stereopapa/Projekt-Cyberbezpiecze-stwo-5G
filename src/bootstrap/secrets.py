@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     authorization_header: str
     use_orange_mock: bool = False
 
+    # decision engine
+    trust_threshold_allow: float
+    trust_threshold_step_up: float
+
     event_store: DatabaseSettings = Field(
         default_factory=lambda: DatabaseSettings(_env_file=".env.event_store")
     )

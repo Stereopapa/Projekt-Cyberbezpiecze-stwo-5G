@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from src.app.shared.contracts import AuthEvent, Decision, FeatureSet
+from src.app.shared.contracts import AuthEvent, Decision, FeatureSet, Verdict
 
 
 async def test_db_event_post() -> None:
@@ -13,10 +13,8 @@ async def test_db_event_post() -> None:
     event = AuthEvent(
         user_id=0,
         company_id=0,
-        decision=Decision(res="Allow", trust_score=0.0),
+        decision=Decision(verdict=Verdict.ALLOW, trust_score=0.0),
         feature_set=FeatureSet(
-            last_swap_date=now,
-            sim_swap_reported=False,
             last_sim_swap_date=int(now.timestamp()),
         ),
     )

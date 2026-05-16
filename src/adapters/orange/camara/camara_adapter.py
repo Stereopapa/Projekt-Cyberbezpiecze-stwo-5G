@@ -2,7 +2,7 @@ from typing import Self
 
 from src.app.ports.orange_port import OrangeCamaraPort
 from src.adapters.networking.http_client import HttpClient
-from .services import OrangeSimSwapService, OrangeDeviceSwapService
+from .services import OrangeSimSwapService, OrangeDeviceSwapService, OrangeDeviceLocationRetrievalService
 from ..auth_adapter import OrangeAuthAdapter
 
 
@@ -28,6 +28,11 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
             http_client,
             user_token,
         )
+        self._location_retrieval_service: OrangeDeviceLocationRetrievalService = OrangeDeviceLocationRetrievalService(
+            "https://api.orange.com/camara/playground/api/location-retrieval/v0.3",
+            http_client,
+            user_token
+        )
 
     @classmethod
     async def create(cls) -> Self:
@@ -44,6 +49,10 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
     @property
     def sim_swap(self) -> OrangeSimSwapService:
         return self._sim_swap_service
+
+    @property
+    def location_retrieval(self) -> OrangeDeviceLocationRetrievalService:
+        return self._location_retrieval_service
 
     async def check_phone_sim_swap(
         self, phone_number: str, max_age: int

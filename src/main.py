@@ -62,5 +62,15 @@ async def ss_retrieve() -> dict[str, Any]:
     return {"lastSwap": res}
 
 
+@app.get("/lr-retrieve")
+async def lr_retrieve() -> dict[str, Any]:
+    adapter = app.state.orchestrator.feature.engine.orange
+    res = await adapter.location_retrieval.retrieve_location_by_number("+99012345678")
+    if res is None:
+        return {"error": "error"}
+
+    return res.model_dump()
+
+
 if __name__ == "__main__":
     uvicorn.run("src.main:app", host="0.0.0.0", port=8000, reload=True)

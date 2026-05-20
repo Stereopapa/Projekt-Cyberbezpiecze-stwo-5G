@@ -8,6 +8,8 @@ class FeatureEngine:
     def __init__(self, orange: OrangeCamaraPort):
         self.orange = orange
 
+    async def get_camara_features(self, ctx: AuthContext) -> FeatureSet:
+
     async def get_features(self, ctx: AuthContext) -> FeatureSet:
         sim_swap_str: str = await self.orange.retrieve_sim_swap_date(
             ctx.phone_number

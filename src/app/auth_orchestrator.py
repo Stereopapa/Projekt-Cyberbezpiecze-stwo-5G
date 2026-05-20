@@ -20,7 +20,7 @@ class AuthOrchestrator:
 
     async def handle(self, req: AuthRequest) -> AuthResponse:
         ctx = AuthContext(req.phone_number, req.company_id)
-        user_id = 0  # TODO await company_info.get_user_id(ctx.phone_number)
+        user_id = 0  # TODO await company_info.get_user_id(ctx.phone_number, ctx.company_id)
         features_set = await self.feature.get_features(ctx)
 
         decision = await self.decision.evaluate(features=features_set)

@@ -7,6 +7,16 @@ from src.adapters.orange.schemas.camara import (
     CreateSimSwapDate,
     SimSwapInfo,
 )
+
+from src.app.shared.contracts import (
+    CamaraAdapterSimSwapResponse,
+    CamaraAdapterRoamingResponse,
+    CamaraAdapterDeviceSwapResponse,
+    CamaraAdapterLocationResponse,
+    CamaraAdapterKycResponse,
+    KycData,
+)
+
 from src.adapters.networking.http_client import http_client
 from typing import Final
 
@@ -46,7 +56,9 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
         check_response = CheckSimSwapInfo.model_validate(response.body)
         return check_response.swapped
 
-    async def retrieve_sim_swap_date(self, phone_number: str) -> str:
+    async def retrieve_sim_swap_date(
+        self, phone_number: str
+    ) -> CamaraAdapterSimSwapResponse:
         url: Final = "https://api.orange.com/camara/playground/api/sim-swap/v1/retrieve-date"
         sim_swap_date_req = CreateSimSwapDate(
             phoneNumber=PhoneNumber(phone_number)
@@ -60,7 +72,46 @@ class OrangeCamaraAdapter(OrangeCamaraPort):
 
         response_info = SimSwapInfo.model_validate(response.body)
         sim_swap_date = response_info.latestSimChange
-        return sim_swap_date if sim_swap_date is not None else "None"
+        return CamaraAdapterSimSwapResponse(
+            latest_sim_change=sim_swap_date, supported=True
+        )
 
+    async def retrieve_roaming_data(
+        self, phone_number: str
+    ) -> CamaraAdapterRoamingResponse:
+        return CamaraAdapterRoamingResponse(
+            is_roaming=False,
+            country_name=None,
+            last_status_time="2025-01-10T08:30:00.000Z",
+            supported=True,
+        )
 
-orange_camara_adapter: OrangeCamaraAdapter = OrangeCamaraAdapter()
+    async def retrieve_kyc_match(
+        self, phone_number: str, kyc: KycData
+    ) -> CamaraAdapterKycResponse:
+        return CamaraAdapterKycResponse(
+            name_match=True,
+            name_score=None,
+            email_match=True,
+            postal_code_match=True,
+            supported=True,
+        )
+
+    async def retrieve_device_swap_data(
+        self, phone_number: str
+    ) -> CamaraAdapterDeviceSwapResponse:
+        return CamaraAdapterDeviceSwapResponse(
+            latest_device_change="2025-01-10T08:30:00.000Z",
+            supported=True,
+        )
+
+    async def retrieve_device_location(
+        self, phone_number: str
+    ) -> CamaraAdapterLocationResponse:
+        return CamaraAdapterLocationResponse(
+            latitude=52.2297,
+            longitude=21.0122,
+            radius_m=500.0,
+            last_location_time="2025-01-10T08:30:00.000Z",
+            supported=True,
+        )

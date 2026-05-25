@@ -35,7 +35,6 @@ class Event(Base):
         default=uuid.uuid4,
     )
     user_id: Mapped[int] = mapped_column(Integer, nullable=False)
-    company_id: Mapped[int] = mapped_column(Integer, nullable=False)
     timestamp: Mapped[int] = mapped_column(
         Integer, nullable=False, default=lambda: int(time.time())
     )

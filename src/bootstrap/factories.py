@@ -27,7 +27,7 @@ def make_queue(event_store: EventStorePort) -> MessageQueuePort:
 def make_decision_engine() -> DecisionEngine:
 
     return DecisionEngine(
-        rules=[BlockRecentSimSwap(time_threshold=UNIX_HOUR * 6)],
+        rules=[BlockRecentSimSwap(time_threshold=UNIX_HOUR * 24)],
         ml_scorer=MLOrchestrator(models=[]),
         allow_threshold=get_settings().trust_threshold_allow,
         step_up_threshold=get_settings().trust_threshold_step_up,

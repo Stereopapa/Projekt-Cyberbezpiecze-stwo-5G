@@ -5,7 +5,6 @@ from enum import Enum
 @dataclass
 class AuthContext:
     phone_number: str
-    company_id: int
 
 
 class Verdict(Enum):
@@ -34,6 +33,5 @@ class FeatureSet:
 @dataclass
 class AuthEvent:
     user_id: int
-    company_id: int
     decision: Decision
     feature_set: FeatureSet

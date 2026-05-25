@@ -19,7 +19,7 @@ class AuthOrchestrator:
         self.queue = queue
 
     async def handle(self, req: AuthRequest) -> AuthResponse:
-        ctx = AuthContext(req.phone_number, req.company_id)
+        ctx = AuthContext(req.phone_number)
         user_id = 0  # TODO await company_info.get_user_id(ctx.phone_number)
         features_set = await self.feature.get_features(ctx)
 
@@ -29,7 +29,6 @@ class AuthOrchestrator:
             self.queue.publish(
                 AuthEvent(
                     user_id=user_id,
-                    company_id=ctx.company_id,
                     decision=decision,
                     feature_set=features_set,
                 )

@@ -12,7 +12,6 @@ async def test_db_event_post() -> None:
     now = datetime.now(UTC)
     event = AuthEvent(
         user_id=0,
-        company_id=0,
         decision=Decision(verdict=Verdict.ALLOW, trust_score=0.0),
         feature_set=FeatureSet(
             last_sim_swap_date=int(now.timestamp()),

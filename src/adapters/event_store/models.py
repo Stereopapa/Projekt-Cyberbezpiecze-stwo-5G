@@ -47,7 +47,6 @@ class Event(Base):
     def from_domain(cls, event: AuthEvent) -> "Event":
         return cls(
             user_id=event.user_id,
-            company_id=event.company_id,
             decision=event.decision.verdict,
             trust_score=event.decision.trust_score,
             features=asdict(event.feature_set),
@@ -56,7 +55,6 @@ class Event(Base):
     def to_domain(self) -> AuthEvent:
         return AuthEvent(
             user_id=self.user_id,
-            company_id=self.company_id,
             decision=Decision(
                 verdict=self.decision, trust_score=self.trust_score
             ),

@@ -76,3 +76,15 @@ class Label(Base):
     created_at: Mapped[int] = mapped_column(
         Integer, default=lambda: int(time.time())
     )
+
+
+class Company(Base):
+    __tablename__ = "companies"
+
+    id: Mapped[int] = mapped_column(
+        Integer, primary_key=True, autoincrement=True
+    )
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    api_key: Mapped[str] = mapped_column(
+        String(255), nullable=True, unique=True, index=True
+    )

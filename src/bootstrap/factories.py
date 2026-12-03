@@ -13,6 +13,7 @@ from src.app.ports.event_store import EventStorePort
 from src.app.ports.message_queue import MessageQueuePort
 from src.app.shared.constants import UNIX_HOUR
 from src.bootstrap.secrets import get_settings
+from src.adapters.auth.in_memory import InMemoryAPIKeyValidator
 
 
 def make_event_store_local() -> LocalEventStoreAdapter:
@@ -48,3 +49,7 @@ def make_orchestrator(queue: MessageQueuePort) -> AuthOrchestrator:
     feature = LocalFeatureAdapter(feature_engine)
 
     return AuthOrchestrator(decision, feature, queue)
+
+
+def make_api_key_validator() -> InMemoryAPIKeyValidator:
+    return InMemoryAPIKeyValidator()
